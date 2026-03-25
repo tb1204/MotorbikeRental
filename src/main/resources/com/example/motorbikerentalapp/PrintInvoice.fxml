@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.TextFlow?>
+
+<AnchorPane fx:id="printInvoicePane" prefHeight="576.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.motorbikerentalapp.PrintInvoiceController">
+   <children>
+      <AnchorPane layoutX="274.0" layoutY="8.0" prefHeight="560.0" prefWidth="510.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.bottomAnchor="8.0" AnchorPane.topAnchor="8.0">
+         <children>
+            <Label layoutX="194.0" layoutY="14.0" text="In hóa đơn">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+            <Label layoutX="50.0" layoutY="84.0" text="Mã hóa đơn: ">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <ChoiceBox fx:id="invoiceIdChoiceBox" layoutX="153.0" layoutY="79.0" prefHeight="30.0" prefWidth="150.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+            <Button fx:id="inBtn" layoutX="354.0" layoutY="74.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="In" />
+            <AnchorPane fx:id="invoiceDisplayPane" layoutX="28.0" layoutY="137.0" prefHeight="406.0" prefWidth="452.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0">
+               <children>
+                  <TextFlow fx:id="invoiceTextFlow" layoutX="2.0" layoutY="1.0" prefHeight="406.4" prefWidth="475.19999999999993" AnchorPane.bottomAnchor="2.2000000000000455" AnchorPane.leftAnchor="2.0" AnchorPane.rightAnchor="1.2000000000000455" AnchorPane.topAnchor="1.0">
+                     <padding>
+                        <Insets left="100.0" top="30.0" />
+                     </padding>
+                  </TextFlow>
+               </children>
+            </AnchorPane>
+         </children>
+      </AnchorPane>
+      <Button layoutX="972.0" layoutY="8.0" mnemonicParsing="false" onAction="#goManagementSystemInvoice" prefHeight="26.0" prefWidth="52.0" styleClass="close" stylesheets="@ManagementSystem.css" AnchorPane.rightAnchor="2.0" AnchorPane.topAnchor="2.0">
+         <graphic>
+            <FontAwesomeIconView glyphName="CLOSE" size="1.2em" />
+         </graphic>
+      </Button>
+   </children>
+</AnchorPane>

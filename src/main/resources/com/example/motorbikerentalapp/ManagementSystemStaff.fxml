@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="576.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.motorbikerentalapp.ManagementSystemStaffController">
+   <children>
+      <AnchorPane fx:id="loginPane" prefHeight="576.0" prefWidth="1024.0" visible="false">
+         <children>
+            <BorderPane prefHeight="576.0" prefWidth="1024.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <top>
+                  <AnchorPane prefHeight="30.0" prefWidth="1024.0" stylesheets="@ManagementSystem.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="1.6" layoutY="1.6" prefHeight="30.0" prefWidth="1024.0" styleClass="top_form" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="4.0" AnchorPane.leftAnchor="1.0" AnchorPane.rightAnchor="1.0" AnchorPane.topAnchor="1.0">
+                           <children>
+                              <FontAwesomeIconView glyphName="MOTORCYCLE" layoutX="2.0" layoutY="23.0" size="1.5em" text="" AnchorPane.leftAnchor="6.0" AnchorPane.topAnchor="6.0" />
+                              <Label layoutX="30.0" layoutY="6.0" text="Motorbike Rental Management System" AnchorPane.leftAnchor="34.0">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Button layoutX="958.0" layoutY="3.2" mnemonicParsing="false" onAction="#handleExit" prefHeight="26.0" prefWidth="52.0" styleClass="close" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="2.0" AnchorPane.rightAnchor="2.0" AnchorPane.topAnchor="2.0">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="CLOSE" size="1.2em" />
+                                 </graphic>
+                              </Button>
+                              <Button layoutX="915.0" layoutY="2.0" mnemonicParsing="false" onAction="#minus" prefHeight="26.0" prefWidth="50.0" styleClass="minus" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="2.0" AnchorPane.topAnchor="2.0">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="MINUS" size="1.2em" text="" />
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </top>
+               <left>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" stylesheets="@ManagementSystem.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="1.6" layoutY="-6.4" prefHeight="549.0" prefWidth="209.0" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="1.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="-7.0">
+                           <children>
+                              <Button layoutX="15.0" layoutY="504.0" mnemonicParsing="false" onAction="#goBack" styleClass="logout_btn" stylesheets="@ManagementSystem.css" text="Quay về Home">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="SIGN_OUT" size="1.5em" wrappingWidth="19.114282608032227" />
+                                 </graphic>
+                              </Button>
+                              <Button fx:id="staff" layoutX="8.0" layoutY="215.0" mnemonicParsing="false" onAction="#btnManageStaff" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text=" Quản lý nhân viên">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="USER" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="login" layoutX="8.0" layoutY="147.0" mnemonicParsing="false" onAction="#btnManageLogin" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="Quản lý đăng nhập">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="COG" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Label layoutX="15.0" layoutY="34.0" text="Quản lý hệ thống" AnchorPane.bottomAnchor="483.20000000000016" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="19.19999999999999" AnchorPane.topAnchor="34.0">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Line endX="82.59999084472656" layoutX="106.0" layoutY="99.0" startX="-99.79999542236328" />
+                           </children>
+                        </AnchorPane>
+                     </children>
+                     <styleClass>
+                        <String fx:value="nav_form" />
+                        <String fx:value="shadow" />
+                     </styleClass>
+                  </AnchorPane>
+               </left>
+               <center>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane prefHeight="541.6" prefWidth="814.4" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane layoutX="14.0" layoutY="14.0" prefHeight="424.0" prefWidth="458.0">
+                                 <children>
+                                    <TableView fx:id="table1" prefHeight="424.0" prefWidth="433.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="0.0">
+                                      <columns>
+                                        <TableColumn fx:id="idColumn1" prefWidth="87.19999694824219" text="Mã nhân viên" />
+                                        <TableColumn fx:id="userColumn1" prefWidth="129.60000610351562" text="Tài khoản" />
+                                          <TableColumn fx:id="passColumn1" prefWidth="131.199951171875" text="Mật khẩu" />
+                                          <TableColumn fx:id="roleColumn1" prefWidth="86.40008544921875" text="Vai trò" />
+                                      </columns>
+                                    </TableView>
+                                 </children>
+                              </AnchorPane>
+                              <AnchorPane layoutX="460.0" layoutY="14.0" prefHeight="423.0" prefWidth="356.0" styleClass="login_form" stylesheets="@ManagementSystemStaff.css">
+                                 <children>
+                                    <Label layoutX="54.0" layoutY="36.0" text="Thêm thông tin đăng nhập">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="22.0" layoutY="92.0" text="Mã nhân viên:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="22.0" layoutY="156.0" text="Tài khoản:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="23.0" layoutY="217.0" text="Mật khẩu:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="idField1" layoutX="153.6" layoutY="87.0" prefHeight="30.0" prefWidth="190.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="110.0" />
+                                    <TextField fx:id="nameField1" layoutX="164.0" layoutY="151.0" prefHeight="30.0" prefWidth="190.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="110.0" />
+                                    <TextField fx:id="passField1" layoutX="159.0" layoutY="212.0" prefHeight="30.0" prefWidth="190.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="110.0" />
+                                    <Button layoutX="66.0" layoutY="341.0" mnemonicParsing="false" onAction="#addAccount" prefHeight="35.0" prefWidth="80.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Lưu" />
+                                    <Button layoutX="211.0" layoutY="341.0" mnemonicParsing="false" onAction="#clear1" prefHeight="35.0" prefWidth="80.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Hủy" />
+                                    <Label layoutX="23.0" layoutY="281.0" text="Vai trò:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ChoiceBox fx:id="roleChoice1" layoutX="136.0" layoutY="278.0" prefHeight="30.0" prefWidth="190.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="110.0" />
+                                 </children>
+                              </AnchorPane>
+                              <HBox layoutX="2.0" layoutY="440.0" prefHeight="81.0" prefWidth="806.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="450.0">
+                                 <children>
+                                    <StackPane prefHeight="150.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#add1" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Thêm">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Button>
+                                       </children>
+                                    </StackPane>
+                                    <StackPane prefHeight="150.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#update1" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Sửa">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Button>
+                                       </children>
+                                    </StackPane>
+                                    <StackPane prefHeight="100.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#delete1" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Xóa" />
+                                       </children>
+                                    </StackPane>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </center>
+            </BorderPane>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="staffPane" prefHeight="576.0" prefWidth="1024.0" visible="false">
+         <children>
+            <BorderPane prefHeight="576.0" prefWidth="1024.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <top>
+                  <AnchorPane prefHeight="30.0" prefWidth="1024.0" stylesheets="@ManagementSystem.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="1.6" layoutY="1.6" prefHeight="30.0" prefWidth="1024.0" styleClass="top_form" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="4.0" AnchorPane.leftAnchor="1.0" AnchorPane.rightAnchor="1.0" AnchorPane.topAnchor="1.0">
+                           <children>
+                              <FontAwesomeIconView glyphName="MOTORCYCLE" layoutX="2.0" layoutY="23.0" size="1.5em" text="" AnchorPane.leftAnchor="6.0" AnchorPane.topAnchor="6.0" />
+                              <Label layoutX="30.0" layoutY="6.0" text="Motorbike Rental Management System" AnchorPane.leftAnchor="34.0">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Button layoutX="958.0" layoutY="3.2" mnemonicParsing="false" onAction="#handleExit" prefHeight="26.0" prefWidth="52.0" styleClass="close" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="2.0" AnchorPane.rightAnchor="2.0" AnchorPane.topAnchor="2.0">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="CLOSE" size="1.2em" />
+                                 </graphic>
+                              </Button>
+                              <Button layoutX="915.0" layoutY="2.0" mnemonicParsing="false" onAction="#minus" prefHeight="26.0" prefWidth="50.0" styleClass="minus" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="2.0" AnchorPane.topAnchor="2.0">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="MINUS" size="1.2em" text="" />
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </top>
+               <left>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" stylesheets="@ManagementSystem.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="1.6" layoutY="-6.4" prefHeight="549.0" prefWidth="209.0" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="1.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="-7.0">
+                           <children>
+                              <Button layoutX="15.0" layoutY="504.0" mnemonicParsing="false" onAction="#goBack" styleClass="logout_btn" stylesheets="@ManagementSystem.css" text="Quay về Home">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="SIGN_OUT" size="1.5em" wrappingWidth="19.114282608032227" />
+                                 </graphic>
+                              </Button>
+                              <Button layoutX="8.0" layoutY="215.0" mnemonicParsing="false" onAction="#btnManageStaff" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text=" Quản lý nhân viên">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="USER" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button layoutX="8.0" layoutY="147.0" mnemonicParsing="false" onAction="#btnManageLogin" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="Quản lý đăng nhập">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="COG" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Label layoutX="15.0" layoutY="38.0" text="Quản lý hệ thống" AnchorPane.leftAnchor="15.0" AnchorPane.topAnchor="34.0">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Line endX="82.59999084472656" layoutX="106.0" layoutY="99.0" startX="-99.79999542236328" />
+                           </children>
+                        </AnchorPane>
+                     </children>
+                     <styleClass>
+                        <String fx:value="nav_form" />
+                        <String fx:value="shadow" />
+                     </styleClass>
+                  </AnchorPane>
+               </left>
+               <center>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane prefHeight="541.6" prefWidth="814.4" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane layoutX="14.0" layoutY="14.0" prefHeight="424.0" prefWidth="458.0">
+                                 <children>
+                                    <TableView fx:id="table2" prefHeight="424.0" prefWidth="433.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="0.0">
+                                       <columns>
+                                          <TableColumn fx:id="idColumn2" prefWidth="87.19999694824219" text="Mã nhân viên" />
+                                          <TableColumn fx:id="nameColumn2" prefWidth="129.60000610351562" text="Họ tên" />
+                                          <TableColumn fx:id="dateColumn2" prefWidth="96.800048828125" text="Ngày sinh" />
+                                          <TableColumn fx:id="genderColumn2" prefWidth="72.800048828125" text="Giới tính" />
+                                          <TableColumn fx:id="cccdtColumn2" prefWidth="90.0" text="Cccd trước" />
+                                          <TableColumn fx:id="cccdsColumn2" prefWidth="90.0" text="Cccd sau" />
+                                       </columns>
+                                    </TableView>
+                                 </children>
+                              </AnchorPane>
+                              <AnchorPane layoutX="460.0" layoutY="14.0" prefHeight="423.0" prefWidth="356.0" styleClass="login_form" stylesheets="@ManagementSystemStaff.css">
+                                 <children>
+                                    <Label layoutX="54.0" layoutY="14.0" text="Thêm thông tin nhân viên">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="22.0" layoutY="60.0" text="Mã nhân viên:" AnchorPane.leftAnchor="0.0">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="22.0" layoutY="111.0" text="Họ và tên:" AnchorPane.leftAnchor="0.0">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="21.0" layoutY="157.0" text="Ngày sinh:" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="140.0">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="idField2" layoutX="153.6" layoutY="55.0" prefHeight="30.0" prefWidth="190.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="110.0" />
+                                    <TextField fx:id="nameField2" layoutX="167.0" layoutY="106.0" prefHeight="30.0" prefWidth="190.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="110.0" />
+                                    <Button layoutX="66.0" layoutY="341.0" mnemonicParsing="false" onAction="#addStaff" prefHeight="35.0" prefWidth="80.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Lưu" AnchorPane.bottomAnchor="10.0" />
+                                    <Button layoutX="211.0" layoutY="341.0" mnemonicParsing="false" onAction="#clear2" prefHeight="35.0" prefWidth="80.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Hủy" AnchorPane.bottomAnchor="10.0" />
+                                    <Label layoutX="18.0" layoutY="262.0" text="Cccd trước:" AnchorPane.leftAnchor="0.0">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <DatePicker fx:id="datePicker2" layoutX="126.0" layoutY="156.0" prefHeight="30.4" prefWidth="190.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="110.0" />
+                                    <Label layoutX="19.0" layoutY="210.0" text="Giới tính:" AnchorPane.leftAnchor="0.0">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ChoiceBox fx:id="genderChoice2" layoutX="133.0" layoutY="205.0" prefHeight="30.4" prefWidth="190.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="110.0" />
+                                    <Label layoutX="24.0" layoutY="312.0" text="Cccd sau:" AnchorPane.leftAnchor="0.0">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <HBox layoutX="132.0" layoutY="257.0" prefHeight="29.0" prefWidth="190.0" AnchorPane.leftAnchor="110.0">
+                                       <children>
+                                          <TextField fx:id="cccdtField2" prefHeight="30.4" prefWidth="140.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                          <Button fx:id="cccdt_btn2" mnemonicParsing="false" onAction="#chooseCCCDT" prefHeight="30.4" prefWidth="52.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" text="Nhập" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="116.0" layoutY="307.0" prefHeight="29.0" prefWidth="190.0" AnchorPane.leftAnchor="110.0">
+                                       <children>
+                                          <TextField fx:id="cccdsField2" prefHeight="29.0" prefWidth="140.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                          <Button fx:id="cccds_btn2" mnemonicParsing="false" onAction="#chooseCCCDS" prefHeight="30.4" prefWidth="52.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" text="Nhập" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </AnchorPane>
+                              <HBox layoutX="2.0" layoutY="440.0" prefHeight="81.0" prefWidth="806.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="450.0">
+                                 <children>
+                                    <StackPane prefHeight="150.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#add2" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Thêm">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Button>
+                                       </children>
+                                    </StackPane>
+                                    <StackPane prefHeight="150.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#update2" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Sửa">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Button>
+                                       </children>
+                                    </StackPane>
+                                    <StackPane prefHeight="100.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#delete2" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Xóa" />
+                                       </children>
+                                    </StackPane>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </center>
+            </BorderPane>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>

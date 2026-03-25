@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="576.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.motorbikerentalapp.ManagementSystemInvoiceController">
+   <children>
+      <AnchorPane fx:id="receiptPane" prefHeight="576.0" prefWidth="1024.0">
+         <children>
+            <BorderPane prefHeight="576.0" prefWidth="1024.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <top>
+                  <AnchorPane prefHeight="30.0" prefWidth="1024.0" stylesheets="@ManagementSystem.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="1.6" layoutY="1.6" prefHeight="30.0" prefWidth="1024.0" styleClass="top_form" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="4.0" AnchorPane.leftAnchor="1.0" AnchorPane.rightAnchor="1.0" AnchorPane.topAnchor="1.0">
+                           <children>
+                              <FontAwesomeIconView glyphName="MOTORCYCLE" layoutX="2.0" layoutY="23.0" size="1.5em" text="" AnchorPane.leftAnchor="6.0" AnchorPane.topAnchor="6.0" />
+                              <Label layoutX="30.0" layoutY="6.0" text="Motorbike Rental Management System" AnchorPane.leftAnchor="34.0">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Button layoutX="958.0" layoutY="3.2" mnemonicParsing="false" onAction="#handleExit" prefHeight="26.0" prefWidth="52.0" styleClass="close" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="2.0" AnchorPane.rightAnchor="2.0" AnchorPane.topAnchor="2.0">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="CLOSE" size="1.2em" />
+                                 </graphic>
+                              </Button>
+                              <Button layoutX="915.0" layoutY="2.0" mnemonicParsing="false" onAction="#minus" prefHeight="26.0" prefWidth="50.0" styleClass="minus" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="2.0" AnchorPane.topAnchor="2.0">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="MINUS" size="1.2em" text="" />
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </top>
+               <left>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" stylesheets="@ManagementSystem.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="1.6" layoutY="-6.4" prefHeight="549.0" prefWidth="209.0" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="1.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="-7.0">
+                           <children>
+                              <Button layoutX="15.0" layoutY="504.0" mnemonicParsing="false" onAction="#goBack" styleClass="logout_btn" stylesheets="@ManagementSystem.css" text="Quay về Home">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="SIGN_OUT" size="1.5em" wrappingWidth="19.114282608032227" />
+                                 </graphic>
+                              </Button>
+                              <Button fx:id="staff" layoutX="8.0" layoutY="215.0" mnemonicParsing="false" onAction="#btnManageInvoice" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="Quản lý hóa đơn">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="MONEY" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button layoutX="8.0" layoutY="147.0" mnemonicParsing="false" onAction="#btnManageReceipt" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="Quản lý phiếu thuê ">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="FILE" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Label layoutX="4.0" layoutY="35.2" prefHeight="30.0" prefWidth="191.0" text="Phiếu thuê, hóa đơn" AnchorPane.bottomAnchor="483.0" AnchorPane.leftAnchor="4.0" AnchorPane.rightAnchor="2.0" AnchorPane.topAnchor="35.0">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Line endX="82.59999084472656" layoutX="106.0" layoutY="99.0" startX="-99.79999542236328" />
+                              <Button layoutX="10.0" layoutY="274.0" mnemonicParsing="false" onAction="#goPrintReceipt" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="In phiếu thuê">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="PRINT" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button layoutX="8.0" layoutY="338.0" mnemonicParsing="false" onAction="#goPrintInvoice" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="In hóa đơn">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="PRINT" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                     <styleClass>
+                        <String fx:value="nav_form" />
+                        <String fx:value="shadow" />
+                     </styleClass>
+                  </AnchorPane>
+               </left>
+               <center>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0" />
+                        <AnchorPane prefHeight="541.6" prefWidth="814.4" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <HBox layoutX="2.0" layoutY="466.4" prefHeight="65.0" prefWidth="806.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.bottomAnchor="8.0" AnchorPane.leftAnchor="8.0" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="466.0">
+                                 <children>
+                                    <StackPane prefHeight="150.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#add1" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Thêm">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Button>
+                                       </children>
+                                    </StackPane>
+                                    <StackPane prefHeight="150.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#update1" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Sửa">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Button>
+                                       </children>
+                                    </StackPane>
+                                    <StackPane prefHeight="100.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#delete1" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Xóa" />
+                                       </children>
+                                    </StackPane>
+                                 </children>
+                              </HBox>
+                              <AnchorPane layoutX="9.0" prefHeight="224.0" prefWidth="808.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="8.0" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="8.0">
+                                 <children>
+                                    <Label layoutX="290.0" layoutY="14.0" text="Thêm thông tin phiếu thuê">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="id_ptField" layoutX="136.0" layoutY="60.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="28.0" layoutY="65.0" text="Mã phiếu thuê:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="28.0" layoutY="102.0" text="Ngày tạo phiếu:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <DatePicker fx:id="datePicker1" layoutX="136.0" layoutY="97.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="29.0" layoutY="139.0" text="Mã khách hàng:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="28.0" layoutY="174.0" text="Mã xe:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ChoiceBox fx:id="id_xeChoice" layoutX="136.0" layoutY="169.0" prefHeight="30.4" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <ChoiceBox fx:id="id_khChoice" layoutX="136.0" layoutY="134.0" prefHeight="30.4" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="297.0" layoutY="65.0" text="Giá thuê:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="price_xeField" layoutX="368.0" layoutY="60.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="297.0" layoutY="99.0" text="Loại xe:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="type_xeField" layoutX="368.0" layoutY="97.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="294.0" layoutY="139.0" text="Ghi chú:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="noteField" layoutX="368.0" layoutY="134.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="293.0" layoutY="174.0" text="Tiền cọc">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="prepayField" layoutX="368.0" layoutY="169.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="534.0" layoutY="65.0" text="Phương thức TT:" AnchorPane.leftAnchor="530.0">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ChoiceBox fx:id="methodChoice" layoutX="643.0" layoutY="60.0" prefHeight="30.4" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="532.0" layoutY="102.0" text="Ngày nhận xe:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <DatePicker fx:id="datePicker2" layoutX="643.0" layoutY="97.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="532.0" layoutY="139.0" text="Ngày trả xe:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <DatePicker fx:id="datePicker3" layoutX="643.0" layoutY="134.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Button layoutX="532.0" layoutY="174.0" mnemonicParsing="false" onAction="#addReceipt" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Lưu">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Button>
+                                    <Button layoutX="670.0" layoutY="174.0" mnemonicParsing="false" onAction="#clear1" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Hủy">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Button>
+                                 </children>
+                              </AnchorPane>
+                              <AnchorPane layoutX="14.0" layoutY="243.0" prefHeight="212.0" prefWidth="808.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="8.0" AnchorPane.rightAnchor="8.0">
+                                 <children>
+                                    <TableView fx:id="table1" layoutX="73.0" layoutY="19.0" prefHeight="238.4" prefWidth="808.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                      <columns>
+                                        <TableColumn fx:id="id_ptColumn1" prefWidth="75.19996798038483" text="Mã phiếu" />
+                                        <TableColumn fx:id="date1Column1" prefWidth="71.99996185302734" text="Ngày tạo" />
+                                          <TableColumn fx:id="id_khColumn1" prefWidth="82.39996337890625" text="Mã KH" />
+                                          <TableColumn fx:id="id_xeColumn1" prefWidth="71.20001220703125" text="Mã xe" />
+                                          <TableColumn fx:id="priceColumn1" minWidth="7.99993896484375" prefWidth="78.4000244140625" text="Giá thuê" />
+                                          <TableColumn fx:id="typeColumn1" minWidth="0.0" prefWidth="74.39996337890625" text="Loại xe" />
+                                          <TableColumn fx:id="noteColumn1" minWidth="4.0" prefWidth="76.00003051757812" text="Ghi chú" />
+                                          <TableColumn fx:id="prepayColumn1" minWidth="0.0" prefWidth="70.39996337890625" text="Tiền cọc" />
+                                          <TableColumn fx:id="methodColumn1" minWidth="0.0" prefWidth="93.5999755859375" text="Phương thức TT" />
+                                          <TableColumn fx:id="date2Column1" minWidth="0.0" prefWidth="66.4000244140625" text="Ngày nhận" />
+                                          <TableColumn fx:id="date3Column1" minWidth="0.0" prefWidth="89.59991455078125" text="Ngày trả" />
+                                      </columns>
+                                    </TableView>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </center>
+            </BorderPane>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="invoicePane" prefHeight="576.0" prefWidth="1024.0" visible="false">
+         <children>
+            <BorderPane prefHeight="576.0" prefWidth="1024.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <top>
+                  <AnchorPane prefHeight="30.0" prefWidth="1024.0" stylesheets="@ManagementSystem.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="1.6" layoutY="1.6" prefHeight="30.0" prefWidth="1024.0" styleClass="top_form" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="4.0" AnchorPane.leftAnchor="1.0" AnchorPane.rightAnchor="1.0" AnchorPane.topAnchor="1.0">
+                           <children>
+                              <FontAwesomeIconView glyphName="MOTORCYCLE" layoutX="2.0" layoutY="23.0" size="1.5em" text="" AnchorPane.leftAnchor="6.0" AnchorPane.topAnchor="6.0" />
+                              <Label layoutX="30.0" layoutY="6.0" text="Motorbike Rental Management System" AnchorPane.leftAnchor="34.0">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Button layoutX="958.0" layoutY="3.2" mnemonicParsing="false" onAction="#handleExit" prefHeight="26.0" prefWidth="52.0" styleClass="close" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="2.0" AnchorPane.rightAnchor="2.0" AnchorPane.topAnchor="2.0">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="CLOSE" size="1.2em" />
+                                 </graphic>
+                              </Button>
+                              <Button layoutX="915.0" layoutY="2.0" mnemonicParsing="false" onAction="#minus" prefHeight="26.0" prefWidth="50.0" styleClass="minus" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="2.0" AnchorPane.topAnchor="2.0">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="MINUS" size="1.2em" text="" />
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </top>
+               <left>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" stylesheets="@ManagementSystem.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="1.6" layoutY="-6.4" prefHeight="549.0" prefWidth="209.0" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="1.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="-7.0">
+                           <children>
+                              <Button layoutX="15.0" layoutY="504.0" mnemonicParsing="false" onAction="#goBack" styleClass="logout_btn" stylesheets="@ManagementSystem.css" text="Quay về Home">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="SIGN_OUT" size="1.5em" wrappingWidth="19.114282608032227" />
+                                 </graphic>
+                              </Button>
+                              <Button fx:id="staff1" layoutX="8.0" layoutY="215.0" mnemonicParsing="false" onAction="#btnManageInvoice" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="Quản lý hóa đơn">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="MONEY" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button layoutX="8.0" layoutY="147.0" mnemonicParsing="false" onAction="#btnManageReceipt" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="Quản lý phiếu thuê ">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="FILE" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Label layoutX="2.4" layoutY="35.2" prefHeight="30.0" prefWidth="190.0" text="Phiếu thuê, hóa đơn" AnchorPane.bottomAnchor="483.0" AnchorPane.leftAnchor="2.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="35.0">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Line endX="82.59999084472656" layoutX="106.0" layoutY="99.0" startX="-99.79999542236328" />
+                              <Button layoutX="8.0" layoutY="274.0" mnemonicParsing="false" onAction="#goPrintReceipt" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="In phiếu thuê">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="PRINT" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button layoutX="8.0" layoutY="342.0" mnemonicParsing="false" onAction="#goPrintInvoice" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="In hóa đơn">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="PRINT" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                     <styleClass>
+                        <String fx:value="nav_form" />
+                        <String fx:value="shadow" />
+                     </styleClass>
+                  </AnchorPane>
+               </left>
+               <center>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0" />
+                        <AnchorPane prefHeight="541.6" prefWidth="814.4" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <HBox layoutX="2.0" layoutY="466.4" prefHeight="65.0" prefWidth="806.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.bottomAnchor="8.0" AnchorPane.leftAnchor="8.0" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="466.0">
+                                 <children>
+                                    <StackPane prefHeight="150.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#add2" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Thêm">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Button>
+                                       </children>
+                                    </StackPane>
+                                    <StackPane prefHeight="150.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#update2" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Sửa">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Button>
+                                       </children>
+                                    </StackPane>
+                                    <StackPane prefHeight="100.0" prefWidth="272.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#delete2" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Xóa" />
+                                       </children>
+                                    </StackPane>
+                                 </children>
+                              </HBox>
+                              <AnchorPane layoutX="9.0" prefHeight="224.0" prefWidth="808.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="8.0" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="8.0">
+                                 <children>
+                                    <Label layoutX="300.0" layoutY="14.0" text="Thêm thông tin hóa đơn">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="id_hdField2" layoutX="136.0" layoutY="60.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="28.0" layoutY="65.0" text="Mã hóa đơn:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="28.0" layoutY="102.0" text="Ngày tạo:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <DatePicker fx:id="datePickerInvoice2" layoutX="136.0" layoutY="97.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="29.0" layoutY="139.0" text="Mã phiếu thuê:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="28.0" layoutY="174.0" text="Mã khách hàng:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ChoiceBox fx:id="id_ptChoiceBox2" layoutX="136.0" layoutY="134.0" prefHeight="30.4" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="297.0" layoutY="65.0" text="Mã nhân viên:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="296.0" layoutY="99.0" text="Phương thức TT:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="296.0" layoutY="139.0" text="Tiền cọc:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="prepayField2" layoutX="412.0" layoutY="134.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="296.0" layoutY="174.0" text="Phí phụ thu:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="add_feeField2" layoutX="412.0" layoutY="169.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <Label layoutX="557.0" layoutY="65.0" text="Lí do phụ thu:" AnchorPane.leftAnchor="557.0">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="558.0" layoutY="102.0" text="Tổng tiền:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Button layoutX="570.0" layoutY="164.0" mnemonicParsing="false" onAction="#addInvoice" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Lưu">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Button>
+                                    <Button layoutX="694.0" layoutY="164.0" mnemonicParsing="false" onAction="#clear2" prefHeight="40.0" prefWidth="100.0" styleClass="btn" stylesheets="@ManagementSystemStaff.css" text="Hủy">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Button>
+                                    <TextField fx:id="id_khField2" layoutX="136.0" layoutY="169.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <TextField fx:id="total_priceFIeld2" layoutX="663.0" layoutY="97.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <TextField fx:id="reasonFileld2" layoutX="663.0" layoutY="60.0" prefHeight="30.0" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <ChoiceBox fx:id="methodChoiceBox2" layoutX="412.0" layoutY="97.0" prefHeight="30.4" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                    <ChoiceBox fx:id="id_nvChoiceBox2" layoutX="412.0" layoutY="59.0" prefHeight="30.4" prefWidth="120.0" styleClass="textfield" stylesheets="@ManagementSystemStaff.css" />
+                                 </children>
+                              </AnchorPane>
+                              <AnchorPane layoutX="14.0" layoutY="243.0" prefHeight="212.0" prefWidth="808.0" styleClass="table_view" stylesheets="@ManagementSystemStaff.css" AnchorPane.leftAnchor="8.0" AnchorPane.rightAnchor="8.0">
+                                 <children>
+                                    <TableView fx:id="table2" layoutX="73.0" layoutY="19.0" prefHeight="238.4" prefWidth="808.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                       <columns>
+                                          <TableColumn fx:id="id_hdColumn2" prefWidth="75.19996798038483" text="Mã hóa đơn" />
+                                          <TableColumn fx:id="dateColumn2" prefWidth="71.99996185302734" text="Ngày tạo" />
+                                          <TableColumn fx:id="id_ptColumn2" prefWidth="82.39996337890625" text="Mã phiếu thuê" />
+                                          <TableColumn fx:id="id_khColumn2" prefWidth="71.20001220703125" text="Mã khách hàng" />
+                                          <TableColumn fx:id="id_nvColumn2" minWidth="7.99993896484375" prefWidth="78.4000244140625" text="Mã nhân viên" />
+                                          <TableColumn fx:id="methodColumn2" minWidth="0.0" prefWidth="92.800048828125" text="Phương thức TT" />
+                                          <TableColumn fx:id="prepayColumn2" minWidth="4.0" prefWidth="69.60006713867188" text="Tiền cọc" />
+                                          <TableColumn fx:id="addfeeColumn2" minWidth="0.0" prefWidth="79.20001220703125" text="Phí phụ thu" />
+                                          <TableColumn fx:id="reasonColumn2" minWidth="0.0" prefWidth="87.199951171875" text="Lí do phụ thu" />
+                                          <TableColumn fx:id="totalpriceColumn2" minWidth="0.0" prefWidth="91.2000732421875" text="Tổng tiền" />
+                                       </columns>
+                                    </TableView>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </center>
+            </BorderPane>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>

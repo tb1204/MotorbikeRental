@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+<?import java.lang.String?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="576.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.motorbikerentalapp.ManagementSystemController">
+   <children>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <BorderPane prefHeight="576.0" prefWidth="1024.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <top>
+                  <AnchorPane prefHeight="30.0" prefWidth="1024.0" stylesheets="@ManagementSystem.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="1.6" layoutY="1.6" prefHeight="30.0" prefWidth="1022.0" styleClass="top_form" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="4.0" AnchorPane.leftAnchor="1.0" AnchorPane.rightAnchor="1.0" AnchorPane.topAnchor="1.0">
+                           <children>
+                              <FontAwesomeIconView glyphName="MOTORCYCLE" layoutX="2.0" layoutY="23.0" size="1.5em" text="" AnchorPane.leftAnchor="6.0" AnchorPane.topAnchor="6.0" />
+                              <Label layoutX="30.0" layoutY="6.0" text="Motorbike Rental Management System" AnchorPane.leftAnchor="34.0">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Button layoutX="958.0" layoutY="3.2" mnemonicParsing="false" onAction="#handleExit" prefHeight="26.0" prefWidth="52.0" styleClass="close" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="2.0" AnchorPane.rightAnchor="2.0" AnchorPane.topAnchor="2.0">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="CLOSE" size="1.2em" />
+                                 </graphic>
+                              </Button>
+                              <Button layoutX="915.0" layoutY="2.0" mnemonicParsing="false" onAction="#minus" prefHeight="26.0" prefWidth="50.0" styleClass="minus" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="2.0" AnchorPane.topAnchor="2.0">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="MINUS" size="1.2em" text="" />
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </top>
+               <left>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" stylesheets="@ManagementSystem.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutY="-8.0" prefHeight="550.0" prefWidth="202.0" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="-2.0" AnchorPane.topAnchor="-8.0">
+                           <children>
+                              <FontAwesomeIconView glyphName="USER" layoutX="70.0" layoutY="101.0" size="7em" />
+                              <Label layoutX="66.0" layoutY="127.0" text="Xin chào" textFill="#515253">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Label>
+                              <Line endX="94.40000915527344" endY="-1.52587890625E-5" layoutX="100.0" layoutY="180.0" startX="-88.50001525878906" startY="-1.52587890625E-5" />
+                              <Button fx:id="home" layoutX="18.0" layoutY="207.0" mnemonicParsing="false" onAction="#goHome" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="Trang chủ">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="HOME" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button layoutX="21.0" layoutY="502.0" mnemonicParsing="false" onAction="#logOut" styleClass="logout_btn" stylesheets="@ManagementSystem.css" text="Đăng xuất">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="SIGN_OUT" size="1.5em" wrappingWidth="19.114282608032227" />
+                                 </graphic>
+                              </Button>
+                              <Button fx:id="managesystem" layoutX="18.0" layoutY="259.0" mnemonicParsing="false" onAction="#goManagementSystemStaff" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="Quản lý hệ thống">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="COG" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="customer" layoutX="18.0" layoutY="367.0" mnemonicParsing="false" onAction="#goManagementSystemCustomer" prefHeight="31.0" prefWidth="186.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="Quản lý khách hàng">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="USERS" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="invoice" layoutX="18.0" layoutY="421.0" mnemonicParsing="false" onAction="#goManagementSystemInvoice" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="Phiếu thuê, hóa đơn">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="FILE_TEXT" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="motorbike" layoutX="18.0" layoutY="316.0" mnemonicParsing="false" onAction="#goManagementSystemMotorbike" prefHeight="31.0" prefWidth="177.0" styleClass="home_btn" stylesheets="@ManagementSystem.css" text="Quản lý xe">
+                                 <graphic>
+                                    <FontAwesomeIconView glyphName="MOTORCYCLE" size="1.5em" />
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                     <styleClass>
+                        <String fx:value="nav_form" />
+                        <String fx:value="shadow" />
+                     </styleClass>
+                  </AnchorPane>
+               </left>
+               <center>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="90.0" layoutY="105.0" prefHeight="541.6" prefWidth="819.2" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane layoutX="14.0" layoutY="2.4" prefHeight="142.0" prefWidth="795.0" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="392.0" AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0" AnchorPane.topAnchor="8.0">
+                                 <styleClass>
+                                    <String fx:value="top_main" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                                 <children>
+                                    <AnchorPane layoutX="40.0" layoutY="9.0" prefHeight="122.0" prefWidth="350.0" styleClass="item_top_main" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="9.400000000000034" AnchorPane.leftAnchor="40.0" AnchorPane.topAnchor="8.800000000000026">
+                                       <children>
+                                          <FontAwesomeIconView glyphName="MOTORCYCLE" layoutX="37.0" layoutY="80.0" size="4.5em" AnchorPane.bottomAnchor="35.485713195800784" AnchorPane.leftAnchor="37.0" AnchorPane.rightAnchor="243.97142639160154" AnchorPane.topAnchor="33.71428680419922" />
+                                          <Label layoutX="145.0" layoutY="85.0" text="Xe có sẵn" AnchorPane.bottomAnchor="17.400000000000006" AnchorPane.leftAnchor="145.0">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="availableVehicleLabel" alignment="TOP_RIGHT" layoutX="237.0" layoutY="21.0" prefHeight="20.0" prefWidth="88.0" text="0" AnchorPane.bottomAnchor="75.20000000000002" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="21.0">
+                                             <font>
+                                                <Font size="18.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </AnchorPane>
+                                    <AnchorPane layoutX="426.0" layoutY="6.0" prefHeight="122.0" prefWidth="350.0" styleClass="item_top_main" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="9.400000000000034" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="8.800000000000026">
+                                       <children>
+                                          <FontAwesomeIconView glyphName="USERS" layoutX="36.0" layoutY="67.0" size="4.5em" AnchorPane.bottomAnchor="47.68571319580079" AnchorPane.leftAnchor="36.0" AnchorPane.rightAnchor="257.3428565979004" AnchorPane.topAnchor="20.71428680419922" />
+                                          <Label layoutX="119.0" layoutY="88.0" text="Tổng khách hàng " AnchorPane.bottomAnchor="14.400000000000006" AnchorPane.leftAnchor="119.0">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="totalCustomerLabel" alignment="TOP_RIGHT" layoutX="218.0" layoutY="21.0" prefHeight="20.0" prefWidth="88.0" text="0" AnchorPane.rightAnchor="46.0" AnchorPane.topAnchor="21.0">
+                                             <font>
+                                                <Font size="18.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </AnchorPane>
+                              <AnchorPane layoutX="12.0" layoutY="157.0" prefHeight="370.0" prefWidth="795.0" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="14.200000000000045" AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0">
+                                 <styleClass>
+                                    <String fx:value="top_main" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                                 <children>
+                                    <AnchorPane layoutX="14.0" layoutY="14.0" prefHeight="347.0" prefWidth="452.0" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="328.80000000000007" AnchorPane.topAnchor="14.0">
+                                       <styleClass>
+                                          <String fx:value="top_main" />
+                                          <String fx:value="shadow" />
+                                       </styleClass>
+                                       <children>
+                                          <BarChart fx:id="barChart" layoutX="26.0" layoutY="14.0" prefHeight="341.6" prefWidth="452.00000000000006" title="Số lượt thuê từng loại xe" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                            <xAxis>
+                                              <CategoryAxis side="BOTTOM" />
+                                            </xAxis>
+                                            <yAxis>
+                                              <NumberAxis side="LEFT" />
+                                            </yAxis>
+                                          </BarChart>
+                                       </children>
+                                    </AnchorPane>
+                                    <AnchorPane layoutX="489.0" layoutY="22.0" prefHeight="342.0" prefWidth="298.0" stylesheets="@ManagementSystem.css" AnchorPane.bottomAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="14.0">
+                                       <styleClass>
+                                          <String fx:value="shadow" />
+                                          <String fx:value="top_main" />
+                                       </styleClass>
+                                       <children>
+                                          <LineChart fx:id="lineChart" layoutX="9.0" layoutY="6.0" prefHeight="341.6" prefWidth="298.4" title="Doanh thu theo tháng" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                            <xAxis>
+                                              <CategoryAxis side="BOTTOM" />
+                                            </xAxis>
+                                            <yAxis>
+                                              <NumberAxis side="LEFT" />
+                                            </yAxis>
+                                          </LineChart>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </center></BorderPane>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>

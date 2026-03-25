@@ -1,0 +1,74 @@
+.top_form{
+    -fx-background-color: #fff;
+    -fx-border-color: #000;
+    -fx-border-width: .4px .4px .2px .4px;
+    -fx-background-color: linear-gradient(to bottom right, #c9f3f7, #93e0e7);
+}
+.semi_top_form{
+    -fx-background-color: #efefef;
+    -fx-border-color: #000;
+    -fx-border-width: .2px .4px .4px .4px;
+}
+
+.close{
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+.close:hover{
+    -fx-background-color: #ff3852;
+}
+
+.minus{
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+.minus:hover{
+    -fx-background-color: #ddd;
+}
+
+.nav_form{
+    -fx-background-color: linear-gradient(to bottom right, #c9f3f7, #93e0e7);
+    -fx-border-color: #000;
+    -fx-border-width: .4px .4px .2px .4px;
+}
+.shadow{
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 6,0,0,0);
+}
+
+.home_btn{
+    -fx-background-color: transparent;
+    -fx-text-fill: #000;
+    -fx-font-size: 14px;
+    -fx-font-family: Arial;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+}
+.home_btn:hover{
+    -fx-text-fill: #fff;
+}
+.home_btn.active {
+    -fx-text-fill: #fff;
+}
+.logout_btn{
+    -fx-background-color: transparent;
+    -fx-text-fill: #000;
+    -fx-font-size: 14px;
+    -fx-font-family: Arial;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+    -fx-border-radius: 10px;
+    -fx-border-color: #000;
+}
+.logout_btn:hover{
+    -fx-border-color: #fff;
+}
+
+.top_main{
+    -fx-background-color: #fff;
+    -fx-background-radius: 8px;
+}
+.item_top_main{
+    -fx-background-color: linear-gradient(to bottom right, #c9f3f7, #93e0e7);
+    -fx-background-radius: 8px;
+}
+
